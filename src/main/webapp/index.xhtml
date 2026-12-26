@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+<h:head><title>Tasks</title></h:head>
+<h:body>
+    <h:form id="form">
+        <p:messages/>
+        <p:inputText value="#{taskBean.title}" placeholder="Εργασία" required="true"
+                     requiredMessage="Γράψε τίτλο"/>
+        <p:datePicker value="#{taskBean.due}" pattern="dd/MM/yyyy" placeholder="Προθεσμία"/>
+        <p:commandButton value="Προσθήκη" action="#{taskBean.add}" update="@form"/>
+
+        <p:dataTable var="t" value="#{taskBean.tasks}" emptyMessage="Δεν υπάρχουν εργασίες">
+            <p:column headerText="Τίτλος">#{t.title}</p:column>
+            <p:column headerText="Προθεσμία">
+                <h:outputText value="#{t.due}">
+                    <f:convertDateTime type="localDate" pattern="dd/MM/yyyy"/>
+                </h:outputText>
+            </p:column>
+            <p:column headerText="Έγινε">
+                <p:selectBooleanCheckbox value="#{t.done}">
+                    <p:ajax/>
+                </p:selectBooleanCheckbox>
+            </p:column>
+            <p:column>
+                <p:commandButton value="Διαγραφή" action="#{taskBean.remove(t)}"
+                                 process="@this" update="@form"/>
+            </p:column>
+        </p:dataTable>
+    </h:form>
+</h:body>
+</html>
